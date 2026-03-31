@@ -7,10 +7,11 @@ BINARY_NAME="xiaomi-home-cli"
 detect_os() {
     os=$(uname -s | tr '[:upper:]' '[:lower:]')
     case "$os" in
-        linux)  echo "linux" ;;
+        linux)   echo "linux" ;;
+        darwin)  echo "darwin" ;;
+        mingw*|msys*|cygwin*) echo "windows" ;;
         *)
             echo "Error: unsupported OS: $os" >&2
-            echo "This tool supports linux only." >&2
             exit 1
             ;;
     esac
@@ -54,7 +55,11 @@ main() {
     fi
     echo "Latest version: ${version}"
 
-    asset="${BINARY_NAME}-${os}-${arch}"
+    suffix=""
+    if [ "$os" = "windows" ]; then
+        suffix=".exe"
+    fi
+    asset="${BINARY_NAME}-${os}-${arch}${suffix}"
     url="https://github.com/${REPO}/releases/download/${version}/${asset}"
 
     tmpdir=$(mktemp -d)

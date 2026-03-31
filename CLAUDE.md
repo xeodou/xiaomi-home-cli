@@ -40,5 +40,6 @@ Domain-based top-level commands, each with subcommands:
 
 ## Target Platforms
 
-- `linux/arm64` (Raspberry Pi)
-- `linux/amd64`
+- `linux/amd64`, `linux/arm64` (Raspberry Pi)
+- `darwin/amd64`, `darwin/arm64` (macOS)
+- `windows/amd64`
