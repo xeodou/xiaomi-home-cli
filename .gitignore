@@ -1,0 +1,7 @@
+main
+*.exe
+.env
+config.json
+XIAOMI-AUTH-task.md
+/dist/
+.DS_Store
